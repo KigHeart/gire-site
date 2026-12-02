@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d0d">
+<meta name="description" content="GIRE — Grid Intelligence and Resilience Engine. An advisory-first engineering environment for understanding electrical distribution networks.">
+<title>GIRE — Grid Intelligence & Resilience Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080d0d;--panel:#0d1514;--panel2:#111c1a;--line:#20302c;--muted:#81918a;--text:#e7eee8;--green:#b6f36b;--cyan:#75d8c1;--amber:#f1b86b;--red:#e58b7b;--mono:'DM Mono',monospace;--display:'Manrope',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:var(--display);font-size:14px;overflow-x:hidden}body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.13;background-image:linear-gradient(rgba(151,201,171,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(151,201,171,.045) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 80%)}
+a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.mono{font-family:var(--mono)}.muted{color:var(--muted)}.green{color:var(--green)}.cyan{color:var(--cyan)}.amber{color:var(--amber)}.eyebrow{font:11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--green)}.shell{max-width:1440px;margin:auto;padding:0 42px;position:relative;z-index:1}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:rgba(8,13,13,.9);backdrop-filter:blur(18px);z-index:10;padding:0 42px}
+.brand{display:flex;align-items:center;gap:13px}.brand-mark{width:35px;height:35px;border:1px solid #52705a;display:grid;place-items:center;color:var(--green);font:600 17px var(--mono);position:relative}.brand-mark:after{content:"";position:absolute;width:5px;height:5px;background:var(--green);right:-3px;top:-3px}.brand-name{font:600 14px var(--mono);letter-spacing:.13em}.brand-sub{font:9px var(--mono);color:var(--muted);letter-spacing:.1em;margin-top:3px}
+nav{display:flex;gap:28px;align-items:center}nav a{font:11px var(--mono);color:#a2b0a8;transition:.2s}nav a:hover,nav a.active{color:var(--green)}.header-right{display:flex;align-items:center;gap:16px}.status{font:10px var(--mono);color:var(--green);display:flex;align-items:center;gap:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 12px var(--green)}.outline-btn{border:1px solid #526b58;color:var(--green);background:transparent;padding:10px 14px;font:10px var(--mono);letter-spacing:.06em}.outline-btn:hover{background:#b6f36b12}
+.hero{padding:86px 0 64px;display:grid;grid-template-columns:1.02fr .98fr;gap:60px;align-items:center;min-height:600px}.hero h1{font-size:clamp(46px,6.5vw,88px);letter-spacing:-.075em;line-height:.98;margin:22px 0 24px;font-weight:600}.hero h1 span{color:var(--green)}.hero-copy{font-size:15px;line-height:1.8;color:#9eaaa3;max-width:560px}.hero-actions{display:flex;gap:12px;margin-top:32px}.primary-btn{background:var(--green);color:#10180e;border:1px solid var(--green);padding:13px 18px;font:500 11px var(--mono);letter-spacing:.03em}.primary-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.secondary-btn{border:1px solid var(--line);color:#d0d9d2;background:transparent;padding:13px 18px;font:11px var(--mono)}.hero-meta{display:flex;gap:28px;margin-top:54px;padding-top:20px;border-top:1px solid var(--line)}.hero-meta strong{display:block;font:18px var(--mono);color:#e5eee6}.hero-meta small{font:9px var(--mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.network-card{background:linear-gradient(145deg,#101a17,#0a1110);border:1px solid #2a3c33;position:relative;padding:20px;min-height:430px;box-shadow:0 30px 90px #0008}.card-top{display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);color:#8fa197;letter-spacing:.07em}.live-tag{color:var(--green);border:1px solid #50694d;padding:5px 8px;font-size:9px}.network-svg{width:100%;height:300px;margin-top:20px;overflow:visible}.node{cursor:pointer}.node circle{transition:.2s}.node:hover circle,.node.selected circle{stroke:var(--green);stroke-width:3}.node-label{font:10px var(--mono);fill:#a8b9ad}.node-sub{font:8px var(--mono);fill:#718078}.net-line{stroke:#496257;stroke-width:1.5;fill:none}.net-line.hot{stroke:var(--green);stroke-width:2;stroke-dasharray:5 7;animation:flow 1.8s linear infinite}.net-line.warn{stroke:var(--amber);stroke-dasharray:3 5}@keyframes flow{to{stroke-dashoffset:-24}}.network-foot{border-top:1px solid var(--line);padding-top:14px;display:flex;justify-content:space-between;font:9px var(--mono);color:#82928a}.legend{display:flex;gap:15px}.legend i{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:5px}
+.ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#0b1211;padding:13px 0;overflow:hidden;white-space:nowrap}.ticker-inner{display:flex;gap:46px;width:max-content;animation:marquee 34s linear infinite;font:10px var(--mono);color:#82938a;letter-spacing:.08em}.ticker b{color:var(--green);font-weight:400}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:100px 0;border-bottom:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;gap:40px;margin-bottom:42px}.section h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.06em;font-weight:600;margin:12px 0 0}.section-intro{max-width:420px;color:#93a198;line-height:1.7;font-size:13px}
+.workspace{display:grid;grid-template-columns:245px 1fr;gap:14px}.side-panel,.main-panel,.info-panel,.module{background:var(--panel);border:1px solid var(--line)}.side-panel{padding:18px 0}.side-title{padding:0 18px 14px;font:9px var(--mono);color:#77877e;letter-spacing:.13em}.side-link{display:flex;justify-content:space-between;padding:11px 18px;font:11px var(--mono);color:#9ba99f;border-left:2px solid transparent;cursor:pointer}.side-link:hover,.side-link.active{color:var(--green);background:#b6f36b0b;border-left-color:var(--green)}.side-link small{color:#65756b}.side-sep{border-top:1px solid var(--line);margin:12px 0}
+.main-panel{min-height:460px}.panel-bar{height:48px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 18px;font:10px var(--mono);color:#94a49a}.panel-bar span:last-child{color:var(--green)}.map-layout{display:grid;grid-template-columns:1fr 230px;min-height:410px}.map-area{padding:22px;position:relative}.map-area svg{width:100%;height:345px}.map-aside{border-left:1px solid var(--line);padding:20px 16px}.metric-label{font:9px var(--mono);color:#809087;text-transform:uppercase;letter-spacing:.08em}.metric-value{font:22px var(--mono);margin:7px 0 18px;color:#e5eee6}.metric-value small{font-size:10px;color:#84948b}.detail-box{border-top:1px solid var(--line);padding:14px 0}.detail-box h4{font:10px var(--mono);color:var(--green);font-weight:400;margin:0 0 8px}.detail-box p{font:10px/1.7 var(--mono);color:#87978d;margin:0}.map-note{position:absolute;left:24px;bottom:17px;font:9px var(--mono);color:#66776d}.feed{display:flex;flex-direction:column;gap:13px}.feed-item{display:grid;grid-template-columns:65px 1fr;gap:12px;font:10px/1.6 var(--mono);color:#9aa79f}.feed-time{color:#66766d}.feed-item b{color:#dce7de;font-weight:400}.feed-dot{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:6px}
+.modules{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.module{padding:23px;min-height:210px;transition:.25s}.module:hover{border-color:#5d795e;transform:translateY(-3px);background:#101a16}.module-icon{font:20px var(--mono);color:var(--green);margin-bottom:25px}.module h3{font-size:17px;font-weight:600;letter-spacing:-.03em;margin:0 0 9px}.module p{font-size:11px;line-height:1.7;color:#8b9a91;margin:0}.module-foot{margin-top:22px;padding-top:12px;border-top:1px solid var(--line);font:9px var(--mono);color:#74847b;display:flex;justify-content:space-between}
+.architecture{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}.arch-list{border-top:1px solid var(--line)}.arch-row{display:grid;grid-template-columns:38px 1fr auto;gap:14px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line);cursor:pointer}.arch-row:hover .arch-name{color:var(--green)}.arch-num{font:10px var(--mono);color:#68786e}.arch-name{font:12px var(--mono);color:#d6e1d8}.arch-desc{font:10px var(--mono);color:#74847b;margin-top:5px}.arch-tag{font:9px var(--mono);color:var(--cyan);border:1px solid #294a43;padding:5px 7px}.code-window{background:#0b1211;border:1px solid #2a3a32}.code-head{padding:13px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font:9px var(--mono);color:#829189}.code-body{padding:20px;font:11px/2 var(--mono);color:#9ba99f;white-space:pre-wrap}.code-body .kw{color:var(--cyan)}.code-body .fn{color:var(--green)}.code-body .cm{color:#5d7065}
+.simulator{background:var(--panel);border:1px solid var(--line);padding:24px}.sim-controls{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:22px}.sim-btn{font:10px var(--mono);color:#9aa99f;border:1px solid var(--line);background:transparent;padding:9px 12px}.sim-btn.active,.sim-btn:hover{color:var(--green);border-color:#607c58;background:#b6f36b0c}.sim-grid{display:grid;grid-template-columns:1fr 260px;gap:24px}.sim-chart{border:1px solid var(--line);padding:18px;min-height:260px}.bar-row{display:grid;grid-template-columns:90px 1fr 55px;gap:12px;align-items:center;margin:17px 0;font:10px var(--mono);color:#a3b0a7}.bar-track{height:7px;background:#1b2923}.bar-fill{height:100%;background:var(--green);transition:width .4s}.sim-stats{border-left:1px solid var(--line);padding-left:22px}.sim-stat{margin-bottom:20px}.sim-stat strong{font:24px var(--mono);display:block;margin-top:5px}.sim-caption{font:9px/1.7 var(--mono);color:#718178;margin-top:18px}
+.command{background:#070c0b;border:1px solid #31443a;padding:20px;display:flex;align-items:center;gap:12px;font:11px var(--mono)}.prompt{color:var(--green)}.command input{background:transparent;border:0;outline:0;color:#e5eee6;flex:1;font:11px var(--mono);min-width:0}.command button{background:transparent;border:0;color:var(--green);font:10px var(--mono)}.command-output{font:10px/1.8 var(--mono);color:#93a399;padding:12px 4px;min-height:60px;white-space:pre-wrap}
+footer{padding:34px 0 45px;display:flex;justify-content:space-between;align-items:center;color:#75847b;font:9px var(--mono)}footer strong{color:#b4c2b8;font-weight:400}
+@media(max-width:900px){header{padding:0 20px}.shell{padding:0 20px}nav{gap:13px}.hero{grid-template-columns:1fr;padding-top:60px;gap:35px}.network-card{max-width:650px}.architecture{grid-template-columns:1fr}.modules{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){header{height:65px}.brand-sub,.header-right .status{display:none}nav{gap:10px}nav a{font-size:9px}.header-right .outline-btn{padding:8px;font-size:9px}.hero{padding:54px 0}.hero h1{font-size:53px}.hero-meta{gap:17px}.hero-meta strong{font-size:15px}.section{padding:68px 0}.section-head{display:block}.section-intro{margin-top:18px}.workspace{grid-template-columns:1fr}.side-panel{display:none}.map-layout{grid-template-columns:1fr}.map-aside{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:10px}.map-area svg{height:280px}.modules{grid-template-columns:1fr}.sim-grid{grid-template-columns:1fr}.sim-stats{border-left:0;border-top:1px solid var(--line);padding:18px 0 0;display:grid;grid-template-columns:1fr 1fr}footer{display:block;line-height:2.2}footer span{display:block}}
+</style>
+</head>
+<body>
+<header>
+ <a class="brand" href="#top"><div class="brand-mark">G</div><div><div class="brand-name">G I R E</div><div class="brand-sub">GRID INTELLIGENCE ENGINE</div></div></a>
+ <nav><a href="#network">NETWORK</a><a href="#systems">SYSTEMS</a><a href="#analysis">ANALYSIS</a><a href="#architecture">ARCHITECTURE</a></nav>
+ <div class="header-right"><div class="status"><i class="dot"></i> DEMO ENVIRONMENT</div><a class="outline-btn" href="#console">OPEN CONSOLE ↗</a></div>
+</header>
+<main id="top">
+<div class="shell">
+<section class="hero">
+ <div>
+  <div class="eyebrow">01 / DISTRIBUTION SYSTEM INTELLIGENCE</div>
+  <h1>Understand<br>the grid.<br><span>Before it fails.</span></h1>
+  <p class="hero-copy">An engineering environment for modelling, validating and reasoning about electrical distribution networks. GIRE turns fragmented network data into a coherent, evidence-backed operational picture.</p>
+  <div class="hero-actions"><a class="primary-btn" href="#network">EXPLORE THE NETWORK ↘</a><a class="secondary-btn" href="#architecture">INSPECT THE SYSTEM</a></div>
+  <div class="hero-meta"><div><strong>01—08</strong><small>ENGINEERING CRATES</small></div><div><strong>READ ONLY</strong><small>AUTHORITY PROFILE</small></div><div><strong>RUST</strong><small>CORE IMPLEMENTATION</small></div></div>
+ </div>
+ <div class="network-card">
+  <div class="card-top"><span>FIG 001 / SYNTHETIC FEEDER MODEL</span><span class="live-tag">● SIMULATED</span></div>
+  <svg class="network-svg" viewBox="0 0 520 300" role="img" aria-label="Illustrative electrical distribution network">
+   <path class="net-line hot" d="M75 148 L180 148 L270 72 L390 72 L460 148"/>
+   <path class="net-line" d="M180 148 L270 225 L390 225 L460 148"/>
+   <path class="net-line" d="M270 72 L270 225 M390 72 L390 225"/>
+   <path class="net-line warn" d="M180 148 L100 245"/>
+   <g class="node selected" data-node="North substation" tabindex="0"><circle cx="75" cy="148" r="13" fill="#172a20" stroke="#b6f36b" stroke-width="2"/><circle cx="75" cy="148" r="4" fill="#b6f36b"/><text class="node-label" x="28" y="119">SOURCE / 01</text><text class="node-sub" x="28" y="174">NORTH SUB</text></g>
+   <g class="node" data-node="Feeder junction A" tabindex="0"><circle cx="180" cy="148" r="9" fill="#12231d" stroke="#75d8c1" stroke-width="1.5"/><circle cx="180" cy="148" r="3" fill="#75d8c1"/><text class="node-label" x="145" y="125">J-01</text></g>
+   <g class="node" data-node="Transformer T1" tabindex="0"><circle cx="270" cy="72" r="10" fill="#292218" stroke="#f1b86b" stroke-width="1.5"/><path d="M265 68l10 8m0-8l-10 8" stroke="#f1b86b"/><text class="node-label" x="240" y="45">TX / 01</text></g>
+   <g class="node" data-node="Transformer T2" tabindex="0"><circle cx="270" cy="225" r="10" fill="#292218" stroke="#f1b86b" stroke-width="1.5"/><path d="M265 221l10 8m0-8l-10 8" stroke="#f1b86b"/><text class="node-label" x="240" y="254">TX / 02</text></g>
+   <g class="node" data-node="Feeder junction B" tabindex="0"><circle cx="390" cy="72" r="8" fill="#12231d" stroke="#75d8c1" stroke-width="1.5"/><circle cx="390" cy="72" r="3" fill="#75d8c1"/><text class="node-label" x="369" y="45">J-02</text></g>
+   <g class="node" data-node="Feeder junction C" tabindex="0"><circle cx="390" cy="225" r="8" fill="#12231d" stroke="#75d8c1" stroke-width="1.5"/><circle cx="390" cy="225" r="3" fill="#75d8c1"/><text class="node-label" x="370" y="254">J-03</text></g>
+   <g class="node" data-node="Load cluster East" tabindex="0"><circle cx="460" cy="148" r="11" fill="#172a20" stroke="#b6f36b" stroke-width="1.5"/><circle cx="460" cy="148" r="3" fill="#b6f36b"/><text class="node-label" x="432" y="119">LOADS</text><text class="node-sub" x="435" y="176">EAST / 04</text></g>
+   <g class="node" data-node="Uncertain branch" tabindex="0"><circle cx="100" cy="245" r="8" fill="#2a2116" stroke="#f1b86b" stroke-width="1.5"/><text class="node-sub" x="60" y="270">STATE ?</text></g>
+  </svg>
+  <div class="network-foot"><span id="node-readout">SELECTED: NORTH SUBSTATION</span><div class="legend"><span><i style="background:var(--green)"></i>ENERGISED*</span><span><i style="background:var(--amber)"></i>UNKNOWN</span></div></div>
+ </div>
+</section>
+</div>
+<div class="ticker"><div class="ticker-inner"><span><b>GIRE /</b> GRID INTELLIGENCE & RESILIENCE ENGINE</span><span>TOPOLOGY VALIDATION <b>● READY</b></span><span>EVENT PROVENANCE <b>● INTEGRITY CHECKS</b></span><span>POWER FLOW <b>● RADIAL KERNEL</b></span><span>AUTHORITY <b>● ADVISORY ONLY</b></span><span><b>GIRE /</b> GRID INTELLIGENCE & RESILIENCE ENGINE</span><span>TOPOLOGY VALIDATION <b>● READY</b></span><span>EVENT PROVENANCE <b>● INTEGRITY CHECKS</b></span><span>POWER FLOW <b>● RADIAL KERNEL</b></span><span>AUTHORITY <b>● ADVISORY ONLY</b></span></div></div>
+<div class="shell">
+<section class="section" id="network">
+ <div class="section-head"><div><div class="eyebrow">02 / NETWORK EXPLORER</div><h2>A network is more than<br>a single-line diagram.</h2></div><p class="section-intro">Explore a synthetic distribution feeder. Select a network element to inspect its role. Unknown switch states remain unknown — the model does not silently turn uncertainty into certainty.</p></div>
+ <div class="workspace">
+  <aside class="side-panel"><div class="side-title">MODEL / NAVIGATION</div><div class="side-link active" data-view="topology">⌘ &nbsp; Feeder topology <small>01</small></div><div class="side-link" data-view="equipment">⌘ &nbsp; Equipment register <small>08</small></div><div class="side-link" data-view="evidence">⌘ &nbsp; Evidence ledger <small>12</small></div><div class="side-link" data-view="quality">⌘ &nbsp; Data quality <small>04</small></div><div class="side-sep"></div><div class="side-title">MODEL CONTEXT</div><div class="side-link">↳ &nbsp; North district <small>KE</small></div><div class="side-link">↳ &nbsp; Revision 0.8.2 <small>PINNED</small></div></aside>
+  <div class="main-panel"><div class="panel-bar"><span id="workspace-title">NETWORK / NORTH DISTRICT / TOPOLOGY</span><span>MODEL REV 0.8.2</span></div>
+   <div class="map-layout"><div class="map-area">
+    <svg viewBox="0 0 600 340" aria-label="Feeder topology model"><path d="M60 166H185L290 72H420L540 166M185 166L290 260H420L540 166M290 72V260M420 72V260" stroke="#40594b" stroke-width="2" fill="none"/><path d="M60 166H185L290 72H420L540 166" stroke="#b6f36b" stroke-width="2" stroke-dasharray="6 7" fill="none"><animate attributeName="stroke-dashoffset" from="0" to="-52" dur="3s" repeatCount="indefinite"/></path><path d="M185 166L95 285" stroke="#f1b86b" stroke-width="2" stroke-dasharray="3 5" fill="none"/>
+    <g fill="#12231d" stroke="#75d8c1" stroke-width="2"><circle cx="185" cy="166" r="9"/><circle cx="420" cy="72" r="8"/><circle cx="420" cy="260" r="8"/></g><g fill="#b6f36b" stroke="#b6f36b"><circle cx="60" cy="166" r="11"/><circle cx="540" cy="166" r="11"/></g><g fill="#30271a" stroke="#f1b86b" stroke-width="2"><circle cx="290" cy="72" r="10"/><circle cx="290" cy="260" r="10"/><circle cx="95" cy="285" r="8"/></g>
+    <g fill="#9eafa4" font-family="DM Mono" font-size="10"><text x="28" y="139">GRID SOURCE</text><text x="151" y="144">J-01</text><text x="267" y="45">TX-01</text><text x="400" y="45">J-02</text><text x="267" y="291">TX-02</text><text x="400" y="287">J-03</text><text x="512" y="139">LOADS</text><text x="50" y="311" fill="#f1b86b">UNKNOWN SWITCH</text></g></svg>
+    <div class="map-note">ILLUSTRATIVE TOPOLOGY / NOT A LIVE NETWORK / NOT TO SCALE</div>
+   </div>
+   <aside class="map-aside"><div><div class="metric-label">Model elements</div><div class="metric-value">08 <small>nodes</small></div></div><div><div class="metric-label">Connectivity</div><div class="metric-value cyan">VALIDATED</div></div><div class="detail-box"><h4>MODEL SEMANTICS</h4><p>Phase-aware topology<br>Explicit unknown states<br>Revision-pinned evidence</p></div><div class="detail-box"><h4>SELECTED OBJECT</h4><p id="object-detail">North district source<br>Reference: SRC-001<br>State: modelled</p></div></aside></div>
+  </div>
+ </div>
+</section>
+<section class="section" id="systems">
+ <div class="section-head"><div><div class="eyebrow">03 / ENGINEERING SYSTEMS</div><h2>From raw observations<br>to engineering judgement.</h2></div><p class="section-intro">A set of explicit engineering capabilities. Each layer has a defined responsibility, typed inputs and validation boundaries.</p></div>
+ <div class="modules">
+  <article class="module"><div class="module-icon">⌘ 01</div><h3>Network topology</h3><p>Phase-aware feeder connectivity, radiality checks and explicit treatment of uncertain switch states.</p><div class="module-foot"><span>gire-topology</span><span>DETERMINISTIC ↗</span></div></article>
+  <article class="module"><div class="module-icon">⌁ 02</div><h3>Equipment intelligence</h3><p>Validated substations, busbars, terminals, conductors and transformer models with revision awareness.</p><div class="module-foot"><span>gire-equipment</span><span>TYPE-SAFE ↗</span></div></article>
+  <article class="module"><div class="module-icon">◈ 03</div><h3>Evidence & provenance</h3><p>Canonical operational event envelopes, integrity checks and traceable source observations.</p><div class="module-foot"><span>gire-evidence</span><span>VERIFIABLE ↗</span></div></article>
+  <article class="module"><div class="module-icon">∿ 04</div><h3>Operating point</h3><p>Version-pinned source voltages, load observations, transformer taps and measurement quality.</p><div class="module-foot"><span>gire-operating-point</span><span>BOUNDED ↗</span></div></article>
+  <article class="module"><div class="module-icon">∑ 05</div><h3>Power-flow kernel</h3><p>A radial backward/forward-sweep numerical kernel with convergence diagnostics and explicit assumptions.</p><div class="module-foot"><span>gire-powerflow</span><span>NUMERICAL ↗</span></div></article>
+  <article class="module"><div class="module-icon">⛨ 06</div><h3>Authority boundary</h3><p>Advisory-first operation. Agents do not gain independent authority over protection or switching equipment.</p><div class="module-foot"><span>POLICY KERNEL</span><span>READ-ONLY ↗</span></div></article>
+ </div>
+</section>
+<section class="section" id="analysis">
+ <div class="section-head"><div><div class="eyebrow">04 / ANALYSIS LAB</div><h2>Test the shape of<br>a network problem.</h2></div><p class="section-intro">A small, illustrative analysis panel. Change the loading scenario and observe how a synthetic feeder's indicative loading profile changes.</p></div>
+ <div class="simulator">
+  <div class="sim-controls"><button class="sim-btn active" data-scenario="normal">01 / NORMAL LOAD</button><button class="sim-btn" data-scenario="peak">02 / PEAK DEMAND</button><button class="sim-btn" data-scenario="stress">03 / STRESS CASE</button></div>
+  <div class="sim-grid"><div class="sim-chart"><div class="metric-label">INDICATIVE FEEDER SEGMENT LOADING / SYNTHETIC DATA</div><div id="bars"><div class="bar-row"><span>SEGMENT A</span><div class="bar-track"><div class="bar-fill" style="width:38%"></div></div><span>38%</span></div><div class="bar-row"><span>SEGMENT B</span><div class="bar-track"><div class="bar-fill" style="width:54%"></div></div><span>54%</span></div><div class="bar-row"><span>SEGMENT C</span><div class="bar-track"><div class="bar-fill" style="width:67%"></div></div><span>67%</span></div><div class="bar-row"><span>SEGMENT D</span><div class="bar-track"><div class="bar-fill" style="width:42%"></div></div><span>42%</span></div></div><div class="sim-caption">Illustrative percentages only. Not calculated from a real feeder, not an equipment rating, and not suitable for operational decisions.</div></div>
+  <aside class="sim-stats"><div class="sim-stat"><div class="metric-label">Peak segment</div><strong id="peak-val">67%</strong></div><div class="sim-stat"><div class="metric-label">Scenario</div><strong id="scenario-name" style="font-size:15px">NORMAL</strong></div><div class="sim-stat"><div class="metric-label">Data profile</div><strong class="amber" style="font-size:14px">SYNTHETIC</strong></div><div class="sim-stat"><div class="metric-label">Analysis state</div><strong class="green" style="font-size:14px">DEMO ONLY</strong></div></aside>
+  </div>
+ </div>
+</section>
+<section class="section" id="architecture">
+ <div class="section-head"><div><div class="eyebrow">05 / SYSTEM ARCHITECTURE</div><h2>Think in layers.<br>Engineer in Rust.</h2></div><p class="section-intro">The architecture is built around explicit domain semantics and deterministic validation, not an opaque AI layer that guesses its way through the grid.</p></div>
+ <div class="architecture">
+  <div class="arch-list">
+   <div class="arch-row"><div class="arch-num">01</div><div><div class="arch-name">gire-domain</div><div class="arch-desc">Identifiers · phases · units · quality</div></div><div class="arch-tag">FOUNDATION</div></div>
+   <div class="arch-row"><div class="arch-num">02</div><div><div class="arch-name">gire-evidence</div><div class="arch-desc">Canonical events · integrity · provenance</div></div><div class="arch-tag">TRUST</div></div>
+   <div class="arch-row"><div class="arch-num">03</div><div><div class="arch-name">gire-equipment</div><div class="arch-desc">Assets · terminals · parameters</div></div><div class="arch-tag">ASSETS</div></div>
+   <div class="arch-row"><div class="arch-num">04</div><div><div class="arch-name">gire-topology</div><div class="arch-desc">Connectivity · phase graph · radiality</div></div><div class="arch-tag">GRAPH</div></div>
+   <div class="arch-row"><div class="arch-num">05</div><div><div class="arch-name">gire-operating-point</div><div class="arch-desc">Voltages · loads · observations</div></div><div class="arch-tag">STATE</div></div>
+   <div class="arch-row"><div class="arch-num">06</div><div><div class="arch-name">gire-powerflow</div><div class="arch-desc">Numerical kernel · convergence</div></div><div class="arch-tag">SOLVER</div></div>
+   <div class="arch-row"><div class="arch-num">07</div><div><div class="arch-name">gire-network-validation</div><div class="arch-desc">Cross-layer consistency checks</div></div><div class="arch-tag">VERIFY</div></div>
+  </div>
+  <div class="code-window"><div class="code-head"><span>gire / domain.rs</span><span>RUST · CORE MODEL</span></div><div class="code-body"><span class="cm">// Engineering data should carry its meaning.</span>
+<span class="kw">pub struct</span> <span class="fn">Measurement</span> {
+    value: <span class="kw">Option</span>&lt;f64&gt;,
+    unit: Unit,
+    quality: MeasurementQuality,
+    observed_at: Timestamp,
+    source: EvidenceRef,
+}
+
+<span class="cm">// Unknown is not the same as open.</span>
+<span class="kw">pub enum</span> SwitchState {
+    Open,
+    Closed,
+    Unknown,
+}
+
+<span class="cm">// Validate before analysis.</span>
+<span class="kw">fn</span> <span class="fn">validate_network</span>(
+    model: &NetworkModel,
+    evidence: &EvidenceSet,
+) -&gt; Result&lt;ValidatedNetwork&gt;;</div></div>
+ </div>
+</section>
+<section class="section" id="console">
+ <div class="section-head"><div><div class="eyebrow">06 / INTERACTIVE CONSOLE</div><h2>Ask the model<br>what it knows.</h2></div><p class="section-intro">A local, simulated command interface to explore the design vocabulary. It does not connect to a backend or execute engineering calculations.</p></div>
+ <div class="command"><span class="prompt">gire@demo:~$</span><input id="cmd-input" placeholder="try: help, status, topology, evidence, authority" autocomplete="off"><button id="run-command">EXECUTE ↵</button></div><div class="command-output" id="cmd-output">GIRE DEMO CONSOLE / READY
+Type 'help' to inspect available commands.</div>
+</section>
+</div>
+</main>
+<footer class="shell"><div><strong>GIRE</strong> / GRID INTELLIGENCE & RESILIENCE ENGINE</div><span>ENGINEERING WITH EVIDENCE · BUILT IN RUST</span><span>© 2026 TILIL ENGINEERING GROUP</span></footer>
+<script>
+const $=s=>document.querySelector(s);
+document.querySelectorAll('.node').forEach(n=>{const select=()=>{$('#node-readout').textContent='SELECTED: '+n.dataset.node.toUpperCase();document.querySelectorAll('.node').forEach(x=>x.classList.remove('selected'));n.classList.add('selected')};n.addEventListener('click',select);n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select()}})});
+const views={topology:['NETWORK / NORTH DISTRICT / TOPOLOGY','North district source<br>Reference: SRC-001<br>State: modelled'],equipment:['ASSETS / EQUIPMENT REGISTER','Transformer TX-01<br>Model: two-winding<br>Parameters: revision-pinned'],evidence:['TRUST / EVIDENCE LEDGER','12 synthetic events<br>Integrity: illustrative<br>Provenance: traceable'],quality:['VALIDATION / DATA QUALITY','Unknown switch state retained<br>Observations: quality-tagged<br>Missing values: explicit']};
+document.querySelectorAll('.side-link[data-view]').forEach(a=>a.addEventListener('click',()=>{document.querySelectorAll('.side-link').forEach(x=>x.classList.remove('active'));a.classList.add('active');const v=views[a.dataset.view];$('#workspace-title').textContent=v[0];$('#object-detail').innerHTML=v[1]}));
+const scenarios={normal:{name:'NORMAL',values:[38,54,67,42]},peak:{name:'PEAK',values:[61,78,89,72]},stress:{name:'STRESS',values:[82,96,112,91]}};
+document.querySelectorAll('.sim-btn').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sim-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');const s=scenarios[b.dataset.scenario];$('#scenario-name').textContent=s.name;$('#peak-val').textContent=Math.max(...s.values)+'%';$('#bars').innerHTML=s.values.map((v,i)=>'<div class="bar-row"><span>SEGMENT '+String.fromCharCode(65+i)+'</span><div class="bar-track"><div class="bar-fill" style="width:'+Math.min(v,120)/120*100+'%"></div></div><span>'+v+'%</span></div>').join('')}));
+const commands={help:'AVAILABLE COMMANDS\n  help       Show this command list\n  status     Inspect demo environment\n  topology   Describe the sample network\n  evidence   Explain provenance model\n  authority  Inspect the safety boundary\n  crates     List core Rust components',status:'ENVIRONMENT: SYNTHETIC DEMO\nMODEL: North District / revision 0.8.2\nNETWORK: 8 illustrative elements\nBACKEND: not connected\nTELEMETRY: none\nAUTHORITY: read-only / advisory',topology:'TOPOLOGY MODEL\nPhase-aware connectivity graph\nUnknown switch states remain indeterminate\nSource reachability and radiality are validated\nNo live network is connected.',evidence:'EVIDENCE MODEL\nCanonical event envelopes\nSHA-256 integrity checks\nSource observations retain provenance\nRevision-pinned inputs support deterministic replay.',authority:'AUTHORITY PROFILE: ADVISORY ONLY\nNo SCADA write path\nNo switching authority\nNo protection-setting authority\nHuman procedures and independent safety systems remain authoritative.',crates:'CORE RUST WORKSPACE\ngire-domain\ngire-evidence\ngire-topology\ngire-equipment\ngire-electrical\ngire-operating-point\ngire-network-validation\ngire-powerflow'};
+function run(){const c=$('#cmd-input').value.trim().toLowerCase();$('#cmd-output').textContent=commands[c]||'Command not recognised: '+c+'\nType help to list available commands.';$('#cmd-input').value=''}$('#run-command').addEventListener('click',run);$('#cmd-input').addEventListener('keydown',e=>{if(e.key==='Enter')run()});
+</script>
+</body></html>
